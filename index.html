@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق اللياقة البدنية</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#0f172a;color:white;padding:16px}
+h1{text-align:center;color:#22c55e}
+.card{background:#1e293b;padding:16px;border-radius:16px;margin:12px 0}
+button{background:#22c55e;border:0;padding:12px 16px;border-radius:12px;font-weight:bold;width:100%;font-size:17px;margin-top:8px}
+input,select{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0}
+#timer{font-size:48px;text-align:center;margin:10px}
+.done{background:#14532d !important}
+</style>
+</head>
+<body>
+<h1>💪 تطبيق اللياقة البدنية</h1>
+
+<div class="card">
+<h3>بياناتك</h3>
+<input id="name" placeholder="اسمك">
+<input id="weight" type="number" placeholder="وزنك بالكيلو">
+<input id="goal" placeholder="هدفك - مثال: خسارة وزن">
+<button onclick="save()">حفظ بياناتي</button>
+<p id="hello"></p>
+</div>
+
+<div class="card">
+<h3>تمرين اليوم</h3>
+<select id="workout">
+<option>تمارين بطن - 10 دقايق</option>
+<option>كارديو - 15 دقيقة</option>
+<option>تمارين رجل - 20 دقيقة</option>
+<option>تمارين صدر وذراع - 20 دقيقة</option>
+<option>تمارين مرونة واسترخاء</option>
+</select>
+<div id="timer">00:00</div>
+<button onclick="startTimer()">▶ ابدأ التمرين</button>
+<button onclick="stopTimer()">⏸ وقف</button>
+<button id="finishBtn" onclick="finish()">✅ خلصت التمرين</button>
+</div>
+
+<div class="card">
+<h3>أيام التمرين هذا الأسبوع: <span id="count">0</span> / 7</h3>
+<p id="list"></p>
+<button onclick="reset()">تصفير الأسبوع</button>
+</div>
+
+<script>
+let sec=0, t=null, days=localStorage.getItem('days')||0;
+document.getElementById('count').innerText=days;
+function save(){
+  let n=document.getElementById('name').value;
+  document.getElementById('hello').innerText='أهلا يا '+n+' 💪 عاش، كمل!';
+}
+function startTimer(){
+  if(t) return;
+  t=setInterval(()=>{sec++; let m=Math.floor(sec/60), s=sec%60;
+  document.getElementById('timer').innerText=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);
+}
+function stopTimer(){clearInterval(t); t=null;}
+function finish(){
+  days++; localStorage.setItem('days',days);
+  document.getElementById('count').innerText=days;
+  document.getElementById('finishBtn').innerText='عاش يا بطل 🔥';
+  document.getElementById('finishBtn').classList.add('done');
+  stopTimer();
+}
+function reset(){days=0;localStorage.setItem('days',0);document.getElementById('count').innerText=0;}
+</script>
+</body>
+  </html>
