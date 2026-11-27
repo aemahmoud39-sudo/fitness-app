@@ -3,41 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيق الجيم 💪</title>
+<title>وحش الجيم 💪</title>
 <style>
-  body{font-family:Arial; background:#111; color:white; margin:0; padding:0; text-align:center;}
+  body{font-family:Arial; background:#111; color:white; margin:0; padding-bottom:30px; text-align:center;}
   .header{padding:20px; background:#000;}
   .header img{width:100%; max-width:400px; border-radius:20px;}
-  .header h1{color:#00ff88;}
-  .box{background:white; color:#111; padding:20px; border-radius:20px; margin:15px;}
-  button{background:#00bfff; color:white; border:none; padding:12px 25px; border-radius:10px; font-size:17px; cursor:pointer; font-weight:bold;}
-  button:active{transform:scale(0.95);}
+  .header h1{color:#00ff88; margin:10px 0 0;}
+  .box{background:white; color:#111; padding:20px; border-radius:20px; margin:15px; text-align:right;}
+  .box h2{text-align:center; margin-top:0;}
+  .center{text-align:center;}
+  button{background:#00bfff; color:white; border:none; padding:12px 22px; border-radius:10px; font-size:16px; cursor:pointer; font-weight:bold; width:100%; margin-top:5px;}
+  button:active{transform:scale(0.97);}
   .bar-bg{background:#eee; border-radius:10px; overflow:hidden; height:22px; margin:10px 0;}
   .bar-fill{background:#00bfff; height:100%; width:0%; transition:0.5s;}
-  input{padding:10px; border-radius:10px; border:1px solid #ccc; width:80%; margin:5px;}
+  input,select{padding:12px; border-radius:10px; border:1px solid #ccc; width:94%; margin:5px 0; font-size:15px; box-sizing:border-box;}
+  .result{background:#f0fff4; border:2px solid #00cc66; padding:15px; border-radius:15px; margin-top:15px; text-align:center; display:none;}
+  .result b{color:#00aa44; font-size:19px;}
+  .challenge-day{background:#f5f5f5; padding:12px; border-radius:12px; margin:6px 0; display:flex; justify-content:space-between; align-items:center;}
+  .done{background:#d4ffda; border:1px solid #00cc66;}
+  .small{font-size:13px; color:#666; text-align:center;}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <img src="https://i.imgur.com/8Qm8Z8x.jpg" alt="جيم">
+  <img src="https://i.imgur.com/8Qm8Z8x.jpg">
   <h1>وحش الجيم 💪🔥</h1>
   <p>اتمرن، اشرب، كسر أرقامك</p>
 </div>
 
-<!-- قسم المياه الجديد -->
+<!-- المياه -->
 <div class="box">
   <h2>💧 تذكير المياه</h2>
-  <p>شربت النهاردة: <b id="waterCount">0</b> / 8 كوبايات</p>
+  <div class="center">شربت النهاردة: <b id="waterCount">0</b> / 8 كوبايات</div>
   <div class="bar-bg"><div id="waterBar" class="bar-fill"></div></div>
   <button onclick="drinkWater()">شربت كوباية + 🥤</button>
-  <br><br>
   <button onclick="resetWater()" style="background:#888;">تصفير اليوم</button>
-  <p id="waterMsg" style="color:green; font-weight:bold;"></p>
-  <p style="font-size:13px; color:#666;">هنفكرك كل ساعة تشرب مياه</p>
+  <p id="waterMsg" class="center" style="color:green; font-weight:bold;"></p>
 </div>
 
-<!-- قسم التمرين -->
+<!-- حرق السعرات -->
+<div class="box">
+  <h2>🔥 احسب حرق سعراتك</h2>
+  <p class="small">كل ما تحط وزنك هيقولك بتحرق كام</p>
+  <input type="number" id="weightInput" placeholder="وزنك بالكيلو - مثال: 70">
+  <input type="number" id="heightInput" placeholder="طولك بالسم - مثال: 175">
+  <input type="number" id="ageInput" placeholder="سنك - مثال: 18">
+  <select id="genderInput">
+    <option value="male">ولد 👦</option>
+    <option value="female">بنت 👧</option>
+  </select>
+  <select id="activityInput">
+    <option value="1.2">قاعد طول اليوم 😴</option>
+    <option value="1.375">بتمرن خفيف 1-3 مرات</option>
+    <option value="1.55" selected>بتمرن 3-5 مرات 💪</option>
+    <option value="1.725">بتمرن كل يوم 🔥</option>
+  </select>
+  <button onclick="calcCalories()" style="background:#ff6600;">احسب حرق سعراتي 🔥</button>
+
+  <div id="calResult" class="result">
+    <p>وزنك: <b id="showWeight"></b> كيلو</p>
+    <p>بتحرق وانت مرتاح: <br><b id="bmrVal"></b> سعر</p>
+    <p>بتحرق مع تمرينك: <br><b id="tdeeVal" style="color:#ff6600;"></b> سعر</p>
+    <hr>
+    <p>عشان تخس: كل <b id="loseVal"></b> سعر</p>
+    <p>عشان تثبت: كل <b id="maintainVal"></b> سعر</p>
+    <p>عشان تزيد عضل: كل <b id="gainVal"></b> سعر</p>
+  </div>
+</div>
+
+<!-- سجل وزنك -->
+<div class="box">
+  <h2>⚖️ سجل وزنك</h2>
+  <div class="center">وزنك الحالي: <b id="currentWeight">--</b> كجم</div>
+  <input type="number" id="logWeightInput" placeholder="اكتب وزنك الجديد">
+  <button onclick="saveWeight()" style="background:#00cc66;">سجل وزني ✅</button>
+  <div id="weightHistory" class="center" style="margin-top:10px;"></div>
+</div>
+
+<!-- تمرين النهاردة -->
 <div class="box">
   <h2>🏋️ تمرين النهاردة</h2>
   <p>✅ صدر - 4 مجموعات</p>
@@ -46,6 +90,54 @@
   <button onclick="alert('عاش يا بطل! خلصت تمرين النهاردة 🔥')">خلصت التمرين ✅</button>
 </div>
 
-<!-- قسم الوزن -->
+<!-- تحدي 30 يوم -->
 <div class="box">
-  <h2>⚖️ سجل وزنك</h2>
+  <h2>🏆 تحدي 30 يوم</h2>
+  <div class="center">خلصت: <b id="challengeCount">0</b> / 30 يوم</div>
+  <div class="bar-bg"><div id="challengeBar" class="bar-fill" style="background:#ffaa00;"></div></div>
+  <div id="challengeList"></div>
+  <button onclick="resetChallenge()" style="background:#888;">ابدأ التحدي من الأول</button>
+</div>
+
+<script>
+// ===== المياه =====
+let cups = parseInt(localStorage.getItem('cups') || 0);
+updateWater();
+function drinkWater(){ if(cups < 8) cups++; localStorage.setItem('cups', cups); updateWater(); }
+function resetWater(){ cups = 0; localStorage.setItem('cups', 0); updateWater(); }
+function updateWater(){
+  document.getElementById('waterCount').innerText = cups;
+  document.getElementById('waterBar').style.width = (cups/8*100) + '%';
+  document.getElementById('waterMsg').innerText = cups >= 8 ? "عاش يا وحش! خلصت مياه النهاردة 🔥" : cups > 0 ? "عاش! فاضل " + (8-cups) + " كوباية" : "";
+}
+
+// ===== السعرات =====
+function calcCalories(){
+  let w = parseFloat(document.getElementById('weightInput').value);
+  let h = parseFloat(document.getElementById('heightInput').value);
+  let age = parseFloat(document.getElementById('ageInput').value);
+  let gender = document.getElementById('genderInput').value;
+  let activity = parseFloat(document.getElementById('activityInput').value);
+  if(!w || !h || !age){ alert("اكتب الوزن والطول والسن الأول"); return; }
+  let bmr = gender == "male" ? (10*w)+(6.25*h)-(5*age)+5 : (10*w)+(6.25*h)-(5*age)-161;
+  let tdee = bmr * activity;
+  document.getElementById('calResult').style.display = "block";
+  document.getElementById('showWeight').innerText = w;
+  document.getElementById('bmrVal').innerText = Math.round(bmr);
+  document.getElementById('tdeeVal').innerText = Math.round(tdee);
+  document.getElementById('loseVal').innerText = Math.round(tdee - 500);
+  document.getElementById('maintainVal').innerText = Math.round(tdee);
+  document.getElementById('gainVal').innerText = Math.round(tdee + 300);
+  localStorage.setItem('weight', w);
+  localStorage.setItem('height', h);
+  localStorage.setItem('age', age);
+  // سجله برضه في سجل الوزن
+  document.getElementById('logWeightInput').value = w;
+  saveWeight(true);
+}
+
+// ===== سجل الوزن =====
+let history = JSON.parse(localStorage.getItem('weightHistory') || "[]");
+renderHistory();
+function saveWeight(silent){
+ 
