@@ -1,3 +1,33 @@
+<div id="lock" style="position:fixed;inset:0;background:#111;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
+  <h2>🔒 التطبيق مقفول</h2>
+  <p>اشترك بـ 50 جنيه شهرياً عشان تفتح كل التمارين</p>
+  <p style="background:#222;padding:12px;border-radius:10px">حول على فودافون كاش<br><b style="font-size:22px;color:#00ff88">01041936962</b></p>
+  <p>وبعد الدفع ابعت سكرين شوت واتساب على نفس الرقم</p>
+  <input id="codeInput" placeholder="اكتب كود التفعيل هنا" style="padding:12px;border-radius:10px;border:none;width:80%;text-align:center;margin:10px">
+  <button onclick="activate()" style="padding:12px 25px;background:#00ff88;border:none;border-radius:10px;font-weight:bold">تفعيل الاشتراك</button>
+  <p id="msg"></p>
+</div>
+<script>
+function activate(){
+  let code = document.getElementById('codeInput').value.trim();
+  let d = new Date();
+  let m = String(d.getMonth()+1).padStart(2,'0');
+  let y = String(d.getFullYear()).slice(2);
+  let trueCode = 'FIT-' + m + y;
+  if(code === trueCode){
+    let expiry = Date.now() + 30*24*60*60*1000;
+    localStorage.setItem('sub_expiry', expiry);
+    document.getElementById('lock').style.display='none';
+    alert('مبروك! اشتراكك اشتغل 30 يوم');
+  } else {
+    document.getElementById('msg').innerText = 'الكود غلط، اتأكد انك دفعت';
+  }
+}
+let exp = localStorage.getItem('sub_expiry');
+if(exp && Date.now() < Number(exp)){
+  document.getElementById('lock').style.display='none';
+}
+</script>
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
