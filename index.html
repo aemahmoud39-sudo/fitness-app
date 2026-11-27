@@ -3,120 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تطبيق اللياقة البدنية</title>
+<title>Fitness App - تطبيق اللياقة</title>
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Fitness App","short_name":"Fitness","display":"standalone","background_color":"%230f172a","theme_color":"%230f172a","icons":[{"src":"data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏋️</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
 <style>
-body{font-family:Arial;background:#f4f4f4;margin:0;padding:0;text-align:center}
-header{background:#111;color:#fff;padding:20px}
-header h1{margin:0}
-.container{padding:20px}
-.card{background:#fff;padding:20px;margin:15px auto;border-radius:15px;max-width:500px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
-button{padding:12px 20px;background:#00c853;color:#fff;border:none;border-radius:10px;font-size:16px;cursor:pointer;margin:5px}
-input,select{padding:10px;border-radius:10px;border:1px solid #ccc;width:90%;margin:5px;text-align:center}
-.exercise{text-align:right;background:#f9f9f9;padding:12px;border-radius:10px;margin:10px 0}
-.activeBtn{background:#111 !important}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0f172a;color:white;padding:16px}
+.card{background:#1e293b;border-radius:18px;padding:16px;margin-bottom:12px}
+button{border:0;border-radius:14px;padding:14px 10px;font-weight:900;cursor:pointer;font-size:16px;width:100%}
+.btn-main{background:#22c55e;color:#0f172a}.btn-ghost{background:#334155;color:white}
+.top{display:flex;gap:8px;margin-bottom:12px}.top button{background:#1e293b;color:white}.top button.active{background:#22c55e;color:#0f172a}
+h1{margin:4px 0}.muted{color:#94a3b8}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:50px;text-align:center}.hidden{display:none}
+input{width:100%;padding:12px;border-radius:12px;border:0;margin-top:8px}
+.tag{display:inline-block;background:#22c55e;color:#0f172a;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:900}
 </style>
 </head>
 <body>
 
-<!-- ===== كود القفل ===== -->
-<div id="lock" style="position:fixed;inset:0;background:#111;color:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
-  <h2>🔒 التطبيق مقفول</h2>
-  <p>اشترك بـ 50 جنيه شهرياً عشان تفتح كل التمارين</p>
-  <p style="background:#222;padding:12px;border-radius:10px">حول على فودافون كاش<br><b style="font-size:22px;color:#00ff88">01041936962</b></p>
-  <p>وبعد الدفع ابعت سكرين شوت واتساب على نفس الرقم</p>
-  <input id="codeInput" placeholder="اكتب كود التفعيل هنا" style="padding:12px;border-radius:10px;border:none;width:80%;text-align:center;margin:10px">
-  <button onclick="activate()" style="padding:12px 25px;background:#00ff88;border:none;border-radius:10px;font-weight:bold">تفعيل الاشتراك</button>
-  <p id="msg"></p>
+<div id="setup" class="card">
+<h1>أهلا بيك في Fitness App 🏋️</h1>
+<p class="muted">جاوب على 3 أسئلة وهنظبطلك التمرين</p>
+<div id="step1">
+<h2>1- انت ولد ولا بنت؟</h2>
+<div class="grid"><button class="btn-main" onclick="setGender('ولد','👦')">👦 ولد</button><button class="btn-main" onclick="setGender('بنت','👧')">👧 بنت</button></div>
 </div>
-<script>
-function activate(){
-  let code = document.getElementById('codeInput').value.trim();
-  let d = new Date();
-  let m = String(d.getMonth()+1).padStart(2,'0');
-  let y = String(d.getFullYear()).slice(2);
-  let trueCode = 'FIT-' + m + y;
-  if(code === trueCode){
-    let expiry = Date.now() + 30*24*60*60*1000;
-    localStorage.setItem('sub_expiry', expiry);
-    document.getElementById('lock').style.display='none';
-    alert('مبروك! اشتراكك اشتغل 30 يوم');
-  } else {
-    document.getElementById('msg').innerText = 'الكود غلط، اتأكد انك دفعت';
-  }
-}
-let exp = localStorage.getItem('sub_expiry');
-if(exp && Date.now() < Number(exp)){
-  document.getElementById('lock').style.display='none';
-}
-</script>
-<!-- ===== نهاية القفل ===== -->
-
-<header>
-<h1>💪 تطبيق اللياقة البدنية</h1>
-<p>رحلتك نحو جسم أقوى تبدأ من هنا</p>
-</header>
-
-<div class="container">
-<div class="card">
-<h2>🏋️ تمارين اليوم</h2>
-<p>هتتمرن فين النهاردة؟</p>
-<button id="btnHome" onclick="showHome()" class="activeBtn">🏠 في البيت</button>
-<button id="btnGym" onclick="showGym()">🏋️ في الجيم</button>
-
-<div id="homeWorkouts">
-<div class="exercise"><b>تمرين الضغط:</b> 3 مجموعات × 15 تكرار</div>
-<div class="exercise"><b>تمرين السكوات:</b> 3 مجموعات × 20 تكرار</div>
-<div class="exercise"><b>تمرين البلانك:</b> 3 مجموعات × 30 ثانية</div>
-<div class="exercise"><b>تمرين البطن:</b> 3 مجموعات × 20 تكرار</div>
-<div class="exercise"><b>نط الحبل:</b> 3 مجموعات × 1 دقيقة</div>
+<div id="step2" class="hidden">
+<h2>2- هدفك ايه؟</h2>
+<div class="grid"><button class="btn-main" onclick="setGoal('تخسيس')">🔥 تخسيس</button><button class="btn-main" onclick="setGoal('بناء عضلات')">💪 بناء عضلات</button></div>
+</div>
+<div id="step3" class="hidden">
+<h2>3- اسمك ايه؟</h2>
+<input id="nameInput" placeholder="اكتب اسمك">
+<br><br><button class="btn-main" onclick="finishSetup()">ابدأ التمرين 🚀</button>
+</div>
 </div>
 
-<div id="gymWorkouts" style="display:none">
-<div class="exercise"><b>بنش برس:</b> 4 مجموعات × 10 تكرار</div>
-<div class="exercise"><b>سحب علوي:</b> 4 مجموعات × 12 تكرار</div>
-<div class="exercise"><b>دفع رجل:</b> 4 مجموعات × 12 تكرار</div>
-<div class="exercise"><b>كتف دمبل:</b> 3 مجموعات × 12 تكرار</div>
-<div class="exercise"><b>بايسبس:</b> 3 مجموعات × 15 تكرار</div>
+<div id="app" class="hidden">
+<h1 id="hello">أهلا بيك 💪</h1>
+<p class="muted"><span id="info"></span> <button onclick="resetApp()" style="width:auto;padding:6px 10px;background:#ef4444;color:white;font-size:12px">تغيير بياناتي</button></p>
+<div class="top">
+<button id="btnHome" onclick="show('home')">🏠 في البيت</button>
+<button id="btnGym" class="active" onclick="show('gym')">🏋️ في الجيم</button>
 </div>
-
-<button onclick="alert('عاش يا بطل! كمل تمرينك')">✅ خلصت التمرين</button>
-</div>
-
-<div class="card">
-<h2>🥗 نظام التغذية</h2>
-<p><b>الفطار:</b> بيض + شوفان + موز</p>
-<p><b>الغدا:</b> فراخ مشوية + رز + سلطة</p>
-<p><b>العشا:</b> زبادي + مكسرات</p>
-</div>
-
-<div class="card">
-<h2>🔥 حساب السعرات</h2>
-<input id="weight" type="number" placeholder="اكتب وزنك بالكيلو">
-<button onclick="calcCalories()">احسب سعراتي</button>
-<p id="calResult"></p>
-</div>
+<div id="list"></div>
 </div>
 
 <script>
-function showHome(){
-  document.getElementById('homeWorkouts').style.display='block';
-  document.getElementById('gymWorkouts').style.display='none';
-  document.getElementById('btnHome').classList.add('activeBtn');
-  document.getElementById('btnGym').classList.remove('activeBtn');
+let gender='', goal='', place='gym';
+function setGender(g,e){gender=g;document.getElementById('step1').classList.add('hidden');document.getElementById('step2').classList.remove('hidden');}
+function setGoal(g){goal=g;document.getElementById('step2').classList.add('hidden');document.getElementById('step3').classList.remove('hidden');}
+function finishSetup(){
+let n=document.getElementById('nameInput').value||'بطل';
+localStorage.setItem('fit_gender',gender);localStorage.setItem('fit_goal',goal);localStorage.setItem('fit_name',n);
+startApp();
 }
-function showGym(){
-  document.getElementById('homeWorkouts').style.display='none';
-  document.getElementById('gymWorkouts').style.display='block';
-  document.getElementById('btnGym').classList.add('activeBtn');
-  document.getElementById('btnHome').classList.remove('activeBtn');
+function resetApp(){localStorage.clear();location.reload();}
+function startApp(){
+gender=localStorage.getItem('fit_gender');goal=localStorage.getItem('fit_goal');
+let n=localStorage.getItem('fit_name');
+if(!gender){return;}
+document.getElementById('setup').classList.add('hidden');
+document.getElementById('app').classList.remove('hidden');
+document.getElementById('hello').innerText='أهلا يا '+n+' 💪';
+document.getElementById('info').innerText=gender+' • هدفك: '+goal;
+render();
 }
-function calcCalories(){
-  let w = document.getElementById('weight').value;
-  if(!w){ alert('اكتب وزنك الاول'); return; }
-  let cal = w * 30;
-  document.getElementById('calResult').innerText = 'سعراتك اليومية تقريبا: ' + cal + ' سعر';
+const data={
+home:{
+'تخسيس':[{t:'نط الحبل',d:'3 × 1 دقيقة',e:'🔥'},{t:'سكوات في البيت',d:'4 × 15',e:'🦵'},{t:'ضغط',d:'3 × 12',e:'💪'},{t:'بلانك',d:'3 × 40 ثانية',e:'🧱'},{t:'جري في المكان',d:'3 × 1 دقيقة',e:'🏃'}],
+'بناء عضلات':[{t:'ضغط واسع',d:'4 × 15',e:'💪'},{t:'سكوات',d:'4 × 20',e:'🦵'},{t:'ضغط ضيق تراي',d:'3 × 12',e:'💪'},{t:'طعنات',d:'3 × 12 لكل رجل',e:'🦵'},{t:'بلانك',d:'3 × 1 دقيقة',e:'🧱'}]
+},
+gym:{
+'تخسيس':[{t:'مشاية - كارديو',d:'20 دقيقة',e:'🏃'},{t:'عجلة',d:'15 دقيقة',e:'🚲'},{t:'سكوات بالبار',d:'4 × 12',e:'🦵'},{t:'سحب أمامي',d:'3 × 12',e:'💪'},{t:'بطن',d:'3 × 20',e:'🧱'}],
+'بناء عضلات':[{t:'بنش برس',d:'4 × 10',e:'💪'},{t:'سكوات بالبار',d:'4 × 10',e:'🦵'},{t:'ديدليفت',d:'3 × 8',e:'🏋️'},{t:'سحب أمامي',d:'4 × 10',e:'💪'},{t:'كتف بالدمبل',d:'3 × 12',e:'💪'},{t:'باي بالبار',d:'3 × 12',e:'💪'}]
 }
+};
+function show(p){place=p;document.getElementById('btnHome').classList.toggle('active',p=='home');document.getElementById('btnGym').classList.toggle('active',p=='gym');render();}
+function render(){
+let list=data[place][goal]||data[place]['بناء عضلات'];
+let extra = gender=='بنت' ? '<br><span class="tag">تمارين مناسبة للبنات 👧</span>' : '<br><span class="tag">تمارين للولاد 👦</span>';
+document.getElementById('list').innerHTML = list.map(w=>`<div class="card"><div class="big">${w.e}</div><h2>${w.t}</h2><p class="muted">${w.d}</p><span class="tag">${place=='home'?'في البيت 🏠':'في الجيم 🏋️'} - ${goal}</span>${extra}</div>`).join('');
+}
+startApp();
 </script>
-
 </body>
-  </html>
+</html>
